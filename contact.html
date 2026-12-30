@@ -1,1 +1,46 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Contact us · Pocket Heist</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"></head><body><aside><a href="index.html"><img src="Title.png" alt="Pocket Heist"></a></aside><main><nav><a href="index.html">Help</a><a aria-current="page" href="contact.html">Contact</a><a href="delete.html">Delete account</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><h1>Contact us</h1><p class="lead">Send a note to the team behind Pocket Heist.</p><a class="main" href="mailto:mbstudioproductads@gmail.com?subject=Pocket%20Heist%20support">Email MB Studio</a><p><a href="mailto:mbstudioproductads@gmail.com">mbstudioproductads@gmail.com</a></p><h2>Help us find your game</h2><p>Include your player ID from Settings → Account if available, your device, the vault number and what happened. For a missing purchase, include the store order number. You can also send a screenshot with personal details hidden.</p><p>We never need your password, sign-in code, full receipt or payment details.</p><h2>Account help</h2><p>For data removal, see <a href="delete.html">delete your account</a>. For other questions about your data, read the <a href="privacy.html">privacy notice</a> or email us.</p><footer>MB Studio · Pocket Heist<span>Updated 28 December 2026</span></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Contact us · Pocket Heist</title>
+<link rel="stylesheet" href="style.css?v=84">
+<script src="contact.js" defer></script>
+</head>
+<body>
+<aside><a href="index.html"><img src="Title.png" alt="Pocket Heist"></a></aside>
+<main id="top">
+<nav aria-label="Player support">
+<a href="index.html">Help</a>
+<a href="contact.html" aria-current="page">Contact</a>
+<a href="delete.html">Delete account</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</nav>
+<header>
+<p class="kicker">Pocket Heist &nbsp; / &nbsp; Player support</p>
+<h1>Contact us</h1>
+</header>
+<p class="lead">Tell us what happened. You can send a message even if you can’t sign in.</p>
+<form id="support" method="post" autocomplete="off">
+  <label for="subject">Title</label>
+  <input id="subject" name="title" required maxlength="100" placeholder="For example, Google sign-in failed">
+  <label for="message">What can we help with?</label>
+  <p class="hint" id="details">Include your device, vault number or error code if relevant. Leave out passwords, sign-in codes, receipts and payment details.</p>
+  <textarea id="message" name="message" required rows="5" maxlength="1500" aria-describedby="details" placeholder="What happened, and what did you expect?"></textarea>
+  <label for="email">Reply email <span>Optional</span></label>
+  <input id="email" name="email" type="email" maxlength="254" autocomplete="email" placeholder="you@example.com" aria-describedby="reply">
+  <p class="hint" id="reply">Leave this blank to send feedback without a reply.</p>
+  <p class="notice">MB Studio stores your submission in Firebase to handle your request. See our <a href="privacy.html#support">Privacy Policy</a>.</p>
+  <button class="main" type="submit" disabled>Send message</button>
+  <noscript><p>This form needs JavaScript. You can email us below.</p></noscript>
+  <p id="status" role="status" aria-live="polite"></p>
+</form>
+<p class="alternate">Prefer email? Write to <a href="mailto:mbstudioproductads@gmail.com">mbstudioproductads@gmail.com</a>.</p>
+<p class="alternate">To remove your game data, follow the <a href="delete.html">account deletion steps</a>.</p>
+<footer>MB Studio · Pocket Heist<span><a href="#top">Back to top ↑</a></span></footer>
+</main>
+</body>
+</html>
