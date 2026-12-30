@@ -40,21 +40,23 @@ form.addEventListener('submit', async event => {
   statusLine.textContent = 'Sending…';
   const controller = new AbortController();
   const timeout = setTimeout(() => controller.abort(), 15000);
+  let failure = 'Network';
   try {
     const response = await fetch(endpoint, {
       method: 'POST', headers: {'Content-Type': 'application/json'},
       credentials: 'omit', referrerPolicy: 'no-referrer', redirect: 'error',
       signal: controller.signal, body: JSON.stringify({writes: [write]})
     });
-    if (!response.ok || !(await response.json()).writeResults?.[0]?.updateTime) {
-      throw new Error('Unconfirmed');
-    }
+    failure = 'HTTP ' + response.status;
+    if (!response.ok) throw new Error('Unconfirmed');
+    const receipt = await response.json();
+    if (!receipt.writeResults?.[0]?.updateTime) throw new Error('Missing receipt');
     form.reset();
     statusLine.textContent = 'Message received. Your reference is PH-' + slot + '.';
     statusLine.dataset.state = 'ok';
   } catch {
     statusLine.dataset.state = 'error';
-    statusLine.textContent = 'We couldn’t confirm delivery. Keep your message here and try again in 15 seconds, or email us below.';
+    statusLine.textContent = 'We couldn’t confirm delivery (' + failure + '). Try again in 15 seconds or email us below. Your text is still here.';
   } finally {
     clearTimeout(timeout);
     send.disabled = false;
