@@ -1,3 +1,56 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><title>Delete your account · Pocket Heist</title><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="referrer" content="no-referrer"><link rel="stylesheet" href="style.css"></head><body><aside><a href="index.html"><img src="Title.png" alt="Pocket Heist"></a></aside><main><nav><a href="index.html">Help</a><a href="contact.html">Contact</a><a aria-current="page" href="delete.html">Delete account</a><a href="privacy.html">Privacy</a><a href="terms.html">Terms</a></nav><h1>Delete your account</h1><p class="lead">You can request deletion of a Pocket Heist account and its associated game data without opening the app.</p>
-<ol><li>Email MB Studio from the address you used to sign in. Use the subject “Delete my Pocket Heist account”.</li><li>Include your player ID if you have it. Tell us whether you used Google or Apple. If you used a private relay address, tell us so we can help verify ownership.</li><li>We’ll verify your request before deleting the account. We’ll email you when the process is complete.</li></ol>
-<a class="main" href="mailto:mbstudioproductads@gmail.com?subject=Delete%20my%20Pocket%20Heist%20account">Request deletion</a><p>mbstudioproductads@gmail.com</p><h2>What will be removed?</h2><p>This permanently removes your Pocket Heist login, progress, styles, inventory, remaining virtual currency and linked preferences. Your Google or Apple account is unaffected. Uninstalling alone does not delete your game account.</p><h2>What may remain?</h2><p>We may need to keep limited purchase, fraud prevention and dispute records for as long as legally required or needed to resolve a dispute. Store records held by Apple or Google are subject to their own policies. Account deletion doesn’t automatically refund purchases.</p><footer>MB Studio · Pocket Heist<span>Updated 28 December 2026</span></footer></main></body></html>
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src https://firestore.googleapis.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+<title>Delete your account · Pocket Heist</title>
+<link rel="stylesheet" href="style.css?v=87">
+<script defer src="contact.js?v=87"></script>
+</head>
+<body>
+<aside><a href="index.html"><img src="Title.png" alt="Pocket Heist"></a></aside>
+<main id="top">
+<nav aria-label="Player support">
+<a href="index.html">Help</a>
+<a href="contact.html">Contact</a>
+<a href="delete.html" aria-current="page">Delete account</a>
+<a href="privacy.html">Privacy</a>
+<a href="terms.html">Terms</a>
+</nav>
+<header>
+<p class="kicker">Pocket Heist &nbsp; / &nbsp; Account</p>
+<h1>Delete your account</h1>
+</header>
+<p class="lead">Start here, even if you’ve uninstalled the game. We’ll verify you own the account before deleting anything.</p>
+<p>Deletion permanently removes your Pocket Heist profile, vault progress, island, items, coins, diamonds and preferences. Your Google or Apple account stays active.</p>
+<form id="support" data-request="deletion" method="post" autocomplete="off">
+  <label for="provider">How did you sign in?</label>
+  <select id="provider" name="provider" required>
+    <option value="">Choose a sign-in method</option>
+    <option>Google</option>
+    <option>Apple</option>
+    <option>Apple with Hide My Email</option>
+    <option>I’m not sure</option>
+  </select>
+  <label for="email">Account email</label>
+  <input type="email" id="email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required aria-describedby="email-help">
+  <p class="hint" id="email-help">Use the address you signed in with. If you used Hide My Email, enter the Apple relay address or an address where you can receive verification instructions.</p>
+  <label for="player">Player ID <span>Optional</span></label>
+  <input id="player" name="player" maxlength="128" pattern="[A-Za-z0-9_\-]{1,128}" title="Use letters, numbers, underscores or hyphens." spellcheck="false" autocapitalize="off" aria-describedby="player-help">
+  <p class="hint" id="player-help">Find it in Settings → Account. Never enter a password or sign-in code.</p>
+  <label for="request" class="request-check"><input id="request" name="confirmRequest" type="checkbox" required><span>I want to delete my Pocket Heist account and understand that I’ll lose my game progress and balance.</span></label>
+  <p class="notice">MB Studio stores your request in Firebase for verification and processing. See our <a href="privacy.html#support">Privacy Policy</a>.</p>
+  <button class="main" type="submit" disabled>Request account deletion</button>
+  <noscript><p>Enable JavaScript to use this form, or use the email option below.</p></noscript>
+  <p id="status" role="status" aria-live="polite" tabindex="-1"></p>
+</form>
+<h2>What happens next?</h2>
+<p>Keep the reference number shown after you submit. Our team will review the request, contact you by email to verify ownership and let you know when deletion is complete. A request alone won’t erase a save.</p>
+<p>Purchases are not automatically refunded. Apple and Google keep their own records. We may retain limited purchase, fraud prevention and dispute records as required by law or to resolve a dispute.</p>
+<p class="alternate">Need help with verification or a previous request? Email <a href="mailto:mbstudioproductads@gmail.com?subject=Pocket%20Heist%20account%20deletion">mbstudioproductads@gmail.com</a>.</p>
+<footer>MB Studio · Pocket Heist<span><a href="#top">Back to top ↑</a></span></footer>
+</main>
+</body>
+</html>
